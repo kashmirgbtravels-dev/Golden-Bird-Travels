@@ -61,9 +61,9 @@ The "Verified Stays" cards currently use scenic Kashmir photos. Replace them wit
 2. **Vercel.** Import the GitHub repo at vercel.com/new (framework: Next.js). Add environment variables:
    - `ENQUIRY_WEBHOOK_URL` = `<Apps Script /exec URL>?key=<WEBHOOK_KEY>`
    - optional: `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GOOGLE_ADS_CONVERSION`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
-   `NEXT_PUBLIC_SITE_URL` comes from `.env.production` (`https://goldenbirdtravels.com`).
-3. **Domain.** In Vercel > Project > Settings > Domains add `goldenbirdtravels.com` and `www.goldenbirdtravels.com`.
-   In GoDaddy DNS set the records Vercel shows (usually `A @ 76.76.21.21` and `CNAME www cname.vercel-dns.com`).
-   Remove GoDaddy's own website/forwarding for that domain first, or it will override the records.
+   `NEXT_PUBLIC_SITE_URL` comes from `.env.production` (`https://packages.goldenbirdtravels.com`).
+3. **Subdomain.** In Vercel > Project > Settings > Domains add `packages.goldenbirdtravels.com`.
+   In GoDaddy > DNS add the record Vercel shows, usually `CNAME` name `packages` value `cname.vercel-dns.com`.
+   The main domain and its GoDaddy website stay untouched.
 4. **Test.** Submit the form on the live site: a row must appear in the Sheet and an email must arrive.
 5. **Search Console.** Add the domain, set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, redeploy, submit `/sitemap.xml`.
