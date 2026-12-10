@@ -8,6 +8,8 @@ import EnquiryForm from "./EnquiryForm";
  * Popup enquiry form. Opened by any EnquireButton (event "gbt:open-enquiry").
  * Uses the native <dialog> for focus trapping, Esc-to-close and a backdrop.
  */
+// Auto-open on page load. OFF until enquiry email delivery (ENQUIRY_WEBHOOK_URL) is set up; set to true to turn it back on.
+const AUTO_OPEN = false;
 // How long after page load the popup opens by itself (milliseconds).
 const AUTO_OPEN_DELAY_MS = 1500;
 
@@ -23,7 +25,7 @@ export default function EnquiryModal() {
     // Skipped if the visitor already saw it or already sent an enquiry this session.
     let timer;
     try {
-      if (!sessionStorage.getItem("gbt_popup_seen") && !sessionStorage.getItem("gbt_enquiry_sent")) {
+      if (AUTO_OPEN && !sessionStorage.getItem("gbt_popup_seen") && !sessionStorage.getItem("gbt_enquiry_sent")) {
         timer = setTimeout(() => {
           if (document.querySelector("dialog[open]")) return;
           sessionStorage.setItem("gbt_popup_seen", "1");
