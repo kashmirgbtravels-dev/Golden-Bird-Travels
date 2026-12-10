@@ -47,6 +47,13 @@ export async function POST(request) {
       signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
+    // Some webhooks (e.g. Google Apps Script) always answer 200; trust an explicit {"ok": false} in the body.
+    const text = await res.text();
+    let reply = null;
+    try {
+      reply = JSON.parse(text);
+    } catch {}
+    if (reply && reply.ok === false) throw new Error(`Webhook rejected the enquiry: ${reply.error || "unknown error"}`);
   } catch (err) {
     console.error("[enquiry] delivery failed:", err.message);
     return NextResponse.json({ ok: false, message: "We could not send your enquiry right now." }, { status: 502 });

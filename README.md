@@ -51,3 +51,19 @@ After a successful submission, visitors are sent to `/thank-you`, which is `noin
 Photos are from Unsplash (Unsplash License). Photographers include Kabir van Wegen, Divya Agrawal, Rishi Jhajharia, Isa Macouzet, Sudhanshu Yadav, Bharathvaj Ganesan, Devesh Sangwan, Shail Sharma, Abdul Muiz Khan, Sneha Chatterjee, Aaqiib Rasool, and others. Source IDs: rvIGtbhG_ks, ELB1sDPY4Zo, 8jdUZzBU2yU, XHG0uFAlEGM, NO9I3SiTP1w, Vkkg9XoUcZI, DSVbYBt0kHY, 4AQnKaHTTtQ, nHdAkW3f4t0, 5Bd3MEyCciE, 72GwiojCwoI, WRcvDTY9LRU (view at `https://unsplash.com/photos/<id>`).
 
 The "Verified Stays" cards currently use scenic Kashmir photos. Replace them with real photos of your partner hotels, resorts and houseboats.
+
+## Going live (Vercel + GoDaddy domain)
+
+1. **Enquiry webhook (required: forms do not work without it).**
+   Create a Google Sheet, open Extensions > Apps Script, paste
+   `scripts/google-apps-script/enquiry-webhook.gs`, add the script property `WEBHOOK_KEY`,
+   then Deploy > Web app (Execute as: Me, Access: Anyone). Copy the `/exec` URL.
+2. **Vercel.** Import the GitHub repo at vercel.com/new (framework: Next.js). Add environment variables:
+   - `ENQUIRY_WEBHOOK_URL` = `<Apps Script /exec URL>?key=<WEBHOOK_KEY>`
+   - optional: `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GOOGLE_ADS_CONVERSION`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
+   `NEXT_PUBLIC_SITE_URL` comes from `.env.production` (`https://goldenbirdtravels.com`).
+3. **Domain.** In Vercel > Project > Settings > Domains add `goldenbirdtravels.com` and `www.goldenbirdtravels.com`.
+   In GoDaddy DNS set the records Vercel shows (usually `A @ 76.76.21.21` and `CNAME www cname.vercel-dns.com`).
+   Remove GoDaddy's own website/forwarding for that domain first, or it will override the records.
+4. **Test.** Submit the form on the live site: a row must appear in the Sheet and an email must arrive.
+5. **Search Console.** Add the domain, set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, redeploy, submit `/sitemap.xml`.
